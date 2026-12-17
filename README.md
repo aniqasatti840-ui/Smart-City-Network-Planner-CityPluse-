@@ -1,7 +1,7 @@
 # CityPulse – Smart City Network Planner
 
 **Course:** Data Structures Lab (CS 216L) | **Language:** Java (Eclipse IDE) | **Type:** Individual
-**Author:** _your name, roll number_
+**Author:** _Aniqa Arshad, BSCS-14-F25-54_
 
 ## Description
 CityPulse is a console program for the City Development Authority. The city is a weighted graph: locations (hospitals, sectors, markets, university, airport…) are nodes and two-way roads (length in km) are edges. The program lets the Authority look up locations fast (hash table), check the road network (BFS/DFS), lay internet cable at the lowest cost (Kruskal/Prim), send ambulances by the shortest route (Dijkstra) and choose the best place for a fire station (Floyd-Warshall).
