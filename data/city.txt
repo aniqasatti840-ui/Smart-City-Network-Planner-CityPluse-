@@ -1,0 +1,45 @@
+16 28
+Holy_Family_Hospital H
+Benazir_Hospital H
+CMH_Hospital H
+Saddar N
+Committee_Chowk N
+Raja_Bazaar N
+Liaquat_Bagh N
+Satellite_Town N
+Chandni_Chowk N
+Faizabad N
+Metro_Station N
+University N
+Stadium N
+Airport N
+Park N
+Commercial_Market N
+Holy_Family_Hospital Committee_Chowk 1.8
+Holy_Family_Hospital Satellite_Town 2.5
+Holy_Family_Hospital Raja_Bazaar 2.2
+Committee_Chowk Liaquat_Bagh 1.4
+Committee_Chowk Saddar 3.1
+Committee_Chowk Satellite_Town 2.0
+Raja_Bazaar Liaquat_Bagh 1.1
+Raja_Bazaar Saddar 2.7
+Liaquat_Bagh Saddar 2.4
+Saddar CMH_Hospital 3.3
+Saddar Commercial_Market 2.9
+Saddar Metro_Station 3.8
+CMH_Hospital Commercial_Market 1.9
+CMH_Hospital Airport 6.5
+Commercial_Market Metro_Station 2.3
+Commercial_Market Stadium 3.4
+Metro_Station Faizabad 4.2
+Metro_Station Stadium 2.6
+Faizabad Chandni_Chowk 3.0
+Faizabad Benazir_Hospital 2.8
+Chandni_Chowk Satellite_Town 3.9
+Chandni_Chowk Benazir_Hospital 1.6
+Chandni_Chowk University 4.4
+Benazir_Hospital University 2.1
+University Park 1.9
+Park Stadium 3.5
+Park Airport 5.2
+Stadium Airport 4.7
