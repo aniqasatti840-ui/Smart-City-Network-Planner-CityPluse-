@@ -1,0 +1,376 @@
+City loaded: 16 locations, 28 roads.
+
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: 
+--- Module 1: Location Directory (Hashing) ---
+1. Search location
+2. Add location
+3. Delete location
+4. Display hash table
+0. Back
+Choose: Location name: Name : Saddar
+Type : Normal
+Roads (6):
+  Saddar <-> Committee_Chowk : 3.1 km
+  Saddar <-> Raja_Bazaar : 2.7 km
+  Saddar <-> Liaquat_Bagh : 2.4 km
+  Saddar <-> CMH_Hospital : 3.3 km
+  Saddar <-> Commercial_Market : 2.9 km
+  Saddar <-> Metro_Station : 3.8 km
+
+--- Module 1: Location Directory (Hashing) ---
+1. Search location
+2. Add location
+3. Delete location
+4. Display hash table
+0. Back
+Choose: Hash table (capacity 23, separate chaining)
+Bucket  0: (empty)
+Bucket  1: (empty)
+Bucket  2: CMH_Hospital[2]
+Bucket  3: Committee_Chowk[4]
+Bucket  4: Commercial_Market[15] -> Satellite_Town[7] -> Benazir_Hospital[1]
+Bucket  5: (empty)
+Bucket  6: (empty)
+Bucket  7: (empty)
+Bucket  8: University[11]
+Bucket  9: (empty)
+Bucket 10: Park[14]
+Bucket 11: Saddar[3]
+Bucket 12: Chandni_Chowk[8]
+Bucket 13: Airport[13]
+Bucket 14: Raja_Bazaar[5]
+Bucket 15: Liaquat_Bagh[6]
+Bucket 16: (empty)
+Bucket 17: (empty)
+Bucket 18: Faizabad[9] -> Holy_Family_Hospital[0]
+Bucket 19: Stadium[12]
+Bucket 20: Metro_Station[10]
+Bucket 21: (empty)
+Bucket 22: (empty)
+Entries: 16 | Collisions: 3 | Load factor: 0.70
+
+--- Module 1: Location Directory (Hashing) ---
+1. Search location
+2. Add location
+3. Delete location
+4. Display hash table
+0. Back
+Choose: 
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: 
+--- Module 2: City Map (Graph Representation) ---
+1. Show adjacency list
+2. Show adjacency matrix
+3. Add road
+4. Remove road
+5. City statistics
+0. Back
+Choose: Adjacency list:
+Holy_Family_Hospital (H) : Committee_Chowk(1.8) Satellite_Town(2.5) Raja_Bazaar(2.2) 
+Benazir_Hospital (H) : Faizabad(2.8) Chandni_Chowk(1.6) University(2.1) 
+CMH_Hospital (H) : Saddar(3.3) Commercial_Market(1.9) Airport(6.5) 
+Saddar : Committee_Chowk(3.1) Raja_Bazaar(2.7) Liaquat_Bagh(2.4) CMH_Hospital(3.3) Commercial_Market(2.9) Metro_Station(3.8) 
+Committee_Chowk : Holy_Family_Hospital(1.8) Liaquat_Bagh(1.4) Saddar(3.1) Satellite_Town(2.0) 
+Raja_Bazaar : Holy_Family_Hospital(2.2) Liaquat_Bagh(1.1) Saddar(2.7) 
+Liaquat_Bagh : Committee_Chowk(1.4) Raja_Bazaar(1.1) Saddar(2.4) 
+Satellite_Town : Holy_Family_Hospital(2.5) Committee_Chowk(2.0) Chandni_Chowk(3.9) 
+Chandni_Chowk : Faizabad(3.0) Satellite_Town(3.9) Benazir_Hospital(1.6) University(4.4) 
+Faizabad : Metro_Station(4.2) Chandni_Chowk(3.0) Benazir_Hospital(2.8) 
+Metro_Station : Saddar(3.8) Commercial_Market(2.3) Faizabad(4.2) Stadium(2.6) 
+University : Chandni_Chowk(4.4) Benazir_Hospital(2.1) Park(1.9) 
+Stadium : Commercial_Market(3.4) Metro_Station(2.6) Park(3.5) Airport(4.7) 
+Airport : CMH_Hospital(6.5) Park(5.2) Stadium(4.7) 
+Park : University(1.9) Stadium(3.5) Airport(5.2) 
+Commercial_Market : Saddar(2.9) CMH_Hospital(1.9) Metro_Station(2.3) Stadium(3.4) 
+
+--- Module 2: City Map (Graph Representation) ---
+1. Show adjacency list
+2. Show adjacency matrix
+3. Add road
+4. Remove road
+5. City statistics
+0. Back
+Choose: Adjacency matrix (INF = no direct road):
+  0 = Holy_Family_Hospital
+  1 = Benazir_Hospital
+  2 = CMH_Hospital
+  3 = Saddar
+  4 = Committee_Chowk
+  5 = Raja_Bazaar
+  6 = Liaquat_Bagh
+  7 = Satellite_Town
+  8 = Chandni_Chowk
+  9 = Faizabad
+  10 = Metro_Station
+  11 = University
+  12 = Stadium
+  13 = Airport
+  14 = Park
+  15 = Commercial_Market
+          0     1     2     3     4     5     6     7     8     9    10    11    12    13    14    15
+   0    0.0   INF   INF   INF   1.8   2.2   INF   2.5   INF   INF   INF   INF   INF   INF   INF   INF
+   1    INF   0.0   INF   INF   INF   INF   INF   INF   1.6   2.8   INF   2.1   INF   INF   INF   INF
+   2    INF   INF   0.0   3.3   INF   INF   INF   INF   INF   INF   INF   INF   INF   6.5   INF   1.9
+   3    INF   INF   3.3   0.0   3.1   2.7   2.4   INF   INF   INF   3.8   INF   INF   INF   INF   2.9
+   4    1.8   INF   INF   3.1   0.0   INF   1.4   2.0   INF   INF   INF   INF   INF   INF   INF   INF
+   5    2.2   INF   INF   2.7   INF   0.0   1.1   INF   INF   INF   INF   INF   INF   INF   INF   INF
+   6    INF   INF   INF   2.4   1.4   1.1   0.0   INF   INF   INF   INF   INF   INF   INF   INF   INF
+   7    2.5   INF   INF   INF   2.0   INF   INF   0.0   3.9   INF   INF   INF   INF   INF   INF   INF
+   8    INF   1.6   INF   INF   INF   INF   INF   3.9   0.0   3.0   INF   4.4   INF   INF   INF   INF
+   9    INF   2.8   INF   INF   INF   INF   INF   INF   3.0   0.0   4.2   INF   INF   INF   INF   INF
+  10    INF   INF   INF   3.8   INF   INF   INF   INF   INF   4.2   0.0   INF   2.6   INF   INF   2.3
+  11    INF   2.1   INF   INF   INF   INF   INF   INF   4.4   INF   INF   0.0   INF   INF   1.9   INF
+  12    INF   INF   INF   INF   INF   INF   INF   INF   INF   INF   2.6   INF   0.0   4.7   3.5   3.4
+  13    INF   INF   6.5   INF   INF   INF   INF   INF   INF   INF   INF   INF   4.7   0.0   5.2   INF
+  14    INF   INF   INF   INF   INF   INF   INF   INF   INF   INF   INF   1.9   3.5   5.2   0.0   INF
+  15    INF   INF   1.9   2.9   INF   INF   INF   INF   INF   INF   2.3   INF   3.4   INF   INF   0.0
+
+--- Module 2: City Map (Graph Representation) ---
+1. Show adjacency list
+2. Show adjacency matrix
+3. Add road
+4. Remove road
+5. City statistics
+0. Back
+Choose: Locations: 16
+Roads    : 28
+Busiest junction: Saddar (6 roads)
+
+--- Module 2: City Map (Graph Representation) ---
+1. Show adjacency list
+2. Show adjacency matrix
+3. Add road
+4. Remove road
+5. City statistics
+0. Back
+Choose: 
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: 
+--- Module 3: Network Check (BFS and DFS) ---
+1. BFS and DFS order
+2. Is the whole city connected?
+3. Fewest roads between two locations
+0. Back
+Choose: Start location: BFS order: Saddar -> Committee_Chowk -> Raja_Bazaar -> Liaquat_Bagh -> CMH_Hospital -> Commercial_Market -> Metro_Station -> Holy_Family_Hospital -> Satellite_Town -> Airport -> Stadium -> Faizabad -> Chandni_Chowk -> Park -> Benazir_Hospital -> University
+DFS order: Saddar -> Committee_Chowk -> Holy_Family_Hospital -> Satellite_Town -> Chandni_Chowk -> Faizabad -> Metro_Station -> Commercial_Market -> CMH_Hospital -> Airport -> Park -> University -> Benazir_Hospital -> Stadium -> Raja_Bazaar -> Liaquat_Bagh
+
+--- Module 3: Network Check (BFS and DFS) ---
+1. BFS and DFS order
+2. Is the whole city connected?
+3. Fewest roads between two locations
+0. Back
+Choose: The whole city is connected.
+
+--- Module 3: Network Check (BFS and DFS) ---
+1. BFS and DFS order
+2. Is the whole city connected?
+3. Fewest roads between two locations
+0. Back
+Choose: From: To: Fewest roads: 3
+Holy_Family_Hospital -> Satellite_Town -> Chandni_Chowk -> University
+
+--- Module 3: Network Check (BFS and DFS) ---
+1. BFS and DFS order
+2. Is the whole city connected?
+3. Fewest roads between two locations
+0. Back
+Choose: 
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: Central office (start location for Prim): 
+=== Kruskal's algorithm (Union-Find) ===
+ACCEPTED: Raja_Bazaar - Liaquat_Bagh (1.1 km)  -> joins two separate groups
+ACCEPTED: Committee_Chowk - Liaquat_Bagh (1.4 km)  -> joins two separate groups
+ACCEPTED: Benazir_Hospital - Chandni_Chowk (1.6 km)  -> joins two separate groups
+ACCEPTED: Holy_Family_Hospital - Committee_Chowk (1.8 km)  -> joins two separate groups
+ACCEPTED: CMH_Hospital - Commercial_Market (1.9 km)  -> joins two separate groups
+ACCEPTED: University - Park (1.9 km)  -> joins two separate groups
+ACCEPTED: Committee_Chowk - Satellite_Town (2.0 km)  -> joins two separate groups
+ACCEPTED: Benazir_Hospital - University (2.1 km)  -> joins two separate groups
+REJECTED: Holy_Family_Hospital - Raja_Bazaar (2.2 km)  -> already connected, would make a cycle
+ACCEPTED: Metro_Station - Commercial_Market (2.3 km)  -> joins two separate groups
+ACCEPTED: Saddar - Liaquat_Bagh (2.4 km)  -> joins two separate groups
+REJECTED: Holy_Family_Hospital - Satellite_Town (2.5 km)  -> already connected, would make a cycle
+ACCEPTED: Metro_Station - Stadium (2.6 km)  -> joins two separate groups
+REJECTED: Saddar - Raja_Bazaar (2.7 km)  -> already connected, would make a cycle
+ACCEPTED: Benazir_Hospital - Faizabad (2.8 km)  -> joins two separate groups
+ACCEPTED: Saddar - Commercial_Market (2.9 km)  -> joins two separate groups
+REJECTED: Chandni_Chowk - Faizabad (3.0 km)  -> already connected, would make a cycle
+REJECTED: Saddar - Committee_Chowk (3.1 km)  -> already connected, would make a cycle
+REJECTED: CMH_Hospital - Saddar (3.3 km)  -> already connected, would make a cycle
+REJECTED: Stadium - Commercial_Market (3.4 km)  -> already connected, would make a cycle
+ACCEPTED: Stadium - Park (3.5 km)  -> joins two separate groups
+REJECTED: Saddar - Metro_Station (3.8 km)  -> already connected, would make a cycle
+REJECTED: Satellite_Town - Chandni_Chowk (3.9 km)  -> already connected, would make a cycle
+REJECTED: Faizabad - Metro_Station (4.2 km)  -> already connected, would make a cycle
+REJECTED: Chandni_Chowk - University (4.4 km)  -> already connected, would make a cycle
+ACCEPTED: Stadium - Airport (4.7 km)  -> joins two separate groups
+REJECTED: Airport - Park (5.2 km)  -> already connected, would make a cycle
+REJECTED: CMH_Hospital - Airport (6.5 km)  -> already connected, would make a cycle
+Roads selected: 15
+
+=== Prim's algorithm (Min-Heap), central office = Saddar ===
+SELECTED: Saddar - Liaquat_Bagh (2.4 km)
+SELECTED: Liaquat_Bagh - Raja_Bazaar (1.1 km)
+SELECTED: Liaquat_Bagh - Committee_Chowk (1.4 km)
+SELECTED: Committee_Chowk - Holy_Family_Hospital (1.8 km)
+SELECTED: Committee_Chowk - Satellite_Town (2.0 km)
+SELECTED: Saddar - Commercial_Market (2.9 km)
+SELECTED: Commercial_Market - CMH_Hospital (1.9 km)
+SELECTED: Commercial_Market - Metro_Station (2.3 km)
+SELECTED: Metro_Station - Stadium (2.6 km)
+SELECTED: Stadium - Park (3.5 km)
+SELECTED: Park - University (1.9 km)
+SELECTED: University - Benazir_Hospital (2.1 km)
+SELECTED: Benazir_Hospital - Chandni_Chowk (1.6 km)
+SELECTED: Benazir_Hospital - Faizabad (2.8 km)
+SELECTED: Stadium - Airport (4.7 km)
+Roads selected: 15
+
+Kruskal total cable: 35.0 km
+Prim total cable   : 35.0 km
+Both totals are the same. MST verified.
+
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: Emergency location: 
+Ambulance route:
+CMH_Hospital -> Commercial_Market : 1.9 km
+
+Close a road and re-plan? (y/n): Road from: Road to: Road Commercial_Market - CMH_Hospital is now CLOSED.
+
+New ambulance route:
+CMH_Hospital -> Saddar -> Commercial_Market : 6.2 km
+Extra distance because of the closure: 4.3 km
+Keep this road closed? (y/n): Road re-opened.
+
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: 
+--- Module 6: Fire Station Planner (Floyd-Warshall) ---
+1. Shortest distance table (all pairs)
+2. Shortest path between two locations
+3. Recommend fire station location
+0. Back
+Choose: All-pairs shortest distance in km (INF = no route):
+  0 = Holy_Family_Hospital
+  1 = Benazir_Hospital
+  2 = CMH_Hospital
+  3 = Saddar
+  4 = Committee_Chowk
+  5 = Raja_Bazaar
+  6 = Liaquat_Bagh
+  7 = Satellite_Town
+  8 = Chandni_Chowk
+  9 = Faizabad
+  10 = Metro_Station
+  11 = University
+  12 = Stadium
+  13 = Airport
+  14 = Park
+  15 = Commercial_Market
+          0     1     2     3     4     5     6     7     8     9    10    11    12    13    14    15
+   0    0.0   8.0   8.2   4.9   1.8   2.2   3.2   2.5   6.4   9.4   8.7  10.1  11.2  14.7  12.0   7.8
+   1    8.0   0.0  11.2  10.6   7.5  10.0   8.9   5.5   1.6   2.8   7.0   2.1   7.5   9.2   4.0   9.3
+   2    8.2  11.2   0.0   3.3   6.4   6.0   5.7   8.4  11.4   8.4   4.2  10.7   5.3   6.5   8.8   1.9
+   3    4.9  10.6   3.3   0.0   3.1   2.7   2.4   5.1   9.0   8.0   3.8  11.7   6.3   9.8   9.8   2.9
+   4    1.8   7.5   6.4   3.1   0.0   2.5   1.4   2.0   5.9   8.9   6.9   9.6   9.4  12.9  11.5   6.0
+   5    2.2  10.0   6.0   2.7   2.5   0.0   1.1   4.5   8.4  10.7   6.5  12.1   9.0  12.5  12.5   5.6
+   6    3.2   8.9   5.7   2.4   1.4   1.1   0.0   3.4   7.3  10.3   6.2  11.0   8.7  12.2  12.2   5.3
+   7    2.5   5.5   8.4   5.1   2.0   4.5   3.4   0.0   3.9   6.9   8.9   7.6  11.4  14.7   9.5   8.0
+   8    6.4   1.6  11.4   9.0   5.9   8.4   7.3   3.9   0.0   3.0   7.2   3.7   9.1  10.8   5.6   9.5
+   9    9.4   2.8   8.4   8.0   8.9  10.7  10.3   6.9   3.0   0.0   4.2   4.9   6.8  11.5   6.8   6.5
+  10    8.7   7.0   4.2   3.8   6.9   6.5   6.2   8.9   7.2   4.2   0.0   8.0   2.6   7.3   6.1   2.3
+  11   10.1   2.1  10.7  11.7   9.6  12.1  11.0   7.6   3.7   4.9   8.0   0.0   5.4   7.1   1.9   8.8
+  12   11.2   7.5   5.3   6.3   9.4   9.0   8.7  11.4   9.1   6.8   2.6   5.4   0.0   4.7   3.5   3.4
+  13   14.7   9.2   6.5   9.8  12.9  12.5  12.2  14.7  10.8  11.5   7.3   7.1   4.7   0.0   5.2   8.1
+  14   12.0   4.0   8.8   9.8  11.5  12.5  12.2   9.5   5.6   6.8   6.1   1.9   3.5   5.2   0.0   6.9
+  15    7.8   9.3   1.9   2.9   6.0   5.6   5.3   8.0   9.5   6.5   2.3   8.8   3.4   8.1   6.9   0.0
+
+--- Module 6: Fire Station Planner (Floyd-Warshall) ---
+1. Shortest distance table (all pairs)
+2. Shortest path between two locations
+3. Recommend fire station location
+0. Back
+Choose: From: To: Holy_Family_Hospital -> Raja_Bazaar -> Saddar -> CMH_Hospital -> Airport : 14.7 km
+
+--- Module 6: Fire Station Planner (Floyd-Warshall) ---
+1. Shortest distance table (all pairs)
+2. Shortest path between two locations
+3. Recommend fire station location
+0. Back
+Choose: Farthest distance from each location:
+  Holy_Family_Hospital  14.7 km
+  Benazir_Hospital      11.2 km
+  CMH_Hospital          11.4 km
+  Saddar                11.7 km
+  Committee_Chowk       12.9 km
+  Raja_Bazaar           12.5 km
+  Liaquat_Bagh          12.2 km
+  Satellite_Town        14.7 km
+  Chandni_Chowk         11.4 km
+  Faizabad              11.5 km
+  Metro_Station         8.9 km
+  University            12.1 km
+  Stadium               11.4 km
+  Airport               14.7 km
+  Park                  12.5 km
+  Commercial_Market     9.5 km
+
+Recommended fire station: Metro_Station (farthest location is only 8.9 km away)
+
+--- Module 6: Fire Station Planner (Floyd-Warshall) ---
+1. Shortest distance table (all pairs)
+2. Shortest path between two locations
+3. Recommend fire station location
+0. Back
+Choose: 
+===== CityPulse : Smart City Network Planner =====
+1. Location Directory (Hashing)
+2. City Map (Graph Representation)
+3. Network Check (BFS and DFS)
+4. Fibre Network Planner (Kruskal and Prim)
+5. Emergency Dispatch (Dijkstra)
+6. Fire Station Planner (Floyd-Warshall)
+0. Exit
+Choose: Goodbye!
